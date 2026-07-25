@@ -1,0 +1,24 @@
+case $- in
+  *i*) ;;
+  *) return ;;
+esac
+
+export EDITOR="${EDITOR:-code --wait}"
+export VISUAL="${VISUAL:-$EDITOR}"
+export LESS="${LESS:--FRX}"
+
+export NVM_DIR="$HOME/.nvm"
+[[ -s "$NVM_DIR/nvm.sh" ]] && . "$NVM_DIR/nvm.sh"
+[[ -s "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+
+HISTCONTROL=ignoreboth:erasedups
+HISTSIZE=10000
+HISTFILESIZE=20000
+shopt -s histappend
+
+if [[ "${PROMPT_COMMAND:-}" != *"history -a; history -n"* ]]; then
+  PROMPT_COMMAND="history -a; history -n${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+fi
+
+alias ll='ls -alF'
+alias gs='git status --short --branch'
